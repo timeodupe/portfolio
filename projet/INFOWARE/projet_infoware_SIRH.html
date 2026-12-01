@@ -191,22 +191,22 @@
     <div class="comp-grid">
       <div class="comp-block">
         <p class="comp-block-title">Travailler en mode projet</p>
-        <p><strong>Analyser les objectifs et les modalités d’organisation d’un projet :</strong> étude du besoin de gestion des salariés d’INFOWARE, reprise du prototype fourni et organisation du travail en binôme.</p>
-        <p><strong>Planifier les activités :</strong> organisation du travail par étapes : classes métier, accès aux données, interfaces fonctionnelles puis livraison. Les comptes-rendus datés permettent de retracer la progression ; ils ne constituent pas, à eux seuls, un planning prévisionnel.</p>
+        <p><strong>Analyser les objectifs et les modalités d’organisation d’un projet :</strong> j’ai étudié le besoin de gestion des salariés d’INFOWARE et participé à la reprise du prototype avec mon binôme.</p>
+        <p><strong>Planifier les activités :</strong> avec mon binôme, j’ai suivi le découpage du projet en étapes : classes métier, accès aux données, interfaces fonctionnelles puis livraison. Nos comptes-rendus datés retracent cette progression.</p>
       </div>
       <div class="comp-block">
         <p class="comp-block-title">Mettre à disposition des utilisateurs un service informatique</p>
-        <p><strong>Réaliser les tests d’intégration et d’acceptation d’un service :</strong> vérification des échanges entre les classes métier, les DAO et MariaDB, puis tests fonctionnels des parcours de consultation, de filtrage, d’ajout et de suppression dans l’interface Swing.</p>
-        <p><strong>Déployer un service :</strong> préparation de la base MariaDB et de la connexion JDBC, génération de l’archive exécutable <code>.jar</code>, déplacement du dossier de livraison avec ses dépendances et production de la JavaDoc.</p>
+        <p><strong>Réaliser les tests d’intégration et d’acceptation d’un service :</strong> j’ai participé à la vérification des échanges entre les classes métier, les DAO et MariaDB. J’ai notamment testé la consultation d’un salarié dans l’interface Swing et comparé les informations affichées à celles de la base.</p>
+        <p><strong>Déployer un service :</strong> avec mon binôme, j’ai préparé la base MariaDB et la connexion JDBC, puis participé à la génération de l’archive exécutable <code>.jar</code> et de la JavaDoc. Nous avons regroupé l’application et ses dépendances dans un dossier de livraison.</p>
       </div>
     </div>
     <h3 style="margin-top: 28px;">Exemples et documents associés</h3>
     <div class="comp-grid">
       <div class="comp-block">
         <p class="comp-block-title">Analyse et organisation</p>
-        <p>Le prototype devait être complété pour gérer les salariés. Les maquettes prévoient notamment une fenêtre de consultation et une confirmation avant suppression. Elles illustrent la traduction des besoins en interfaces.</p>
+        <p>J’ai travaillé avec mon binôme à partir d’un prototype à compléter pour gérer les salariés. Nous avons traduit les besoins en interfaces, notamment avec une fenêtre de consultation et une confirmation avant suppression.</p>
         <a class="pdf-link" href="CR/Dupe_Timeo_Gilbert_Titouan_E_3.pdf#page=2" target="_blank" rel="noopener noreferrer">Voir les maquettes — étape 3, page 2 ↗</a>
-        <p>La progression documentée passe des classes métier aux DAO, puis aux fonctionnalités et à la livraison. Pour expliquer la planification, il faut aussi préciser la répartition des tâches du binôme et les choix d’ordre de réalisation.</p>
+        <p>J’ai participé au développement des classes métier, puis de l’accès aux données avec les DAO. Ces éléments ont servi à relier les fonctionnalités de l’interface à la base MariaDB. Nous avons consigné notre progression et les difficultés rencontrées dans les comptes-rendus.</p>
         <div class="pdf-links-container">
           <a class="pdf-link" href="CR/Dupe_Timeo_Gilbert_Titouan_Etape2.pdf" target="_blank" rel="noopener noreferrer">Classes métier — étape 2 ↗</a>
           <a class="pdf-link" href="CR/G8_Dupe_Gilbert_E_4.pdf" target="_blank" rel="noopener noreferrer">Accès aux données — étape 4 ↗</a>
@@ -214,15 +214,15 @@
       </div>
       <div class="comp-block">
         <p class="comp-block-title">Tests fonctionnels</p>
-        <p><strong>Cas testé :</strong> cliquer sur « Consulter » sans sélectionner de salarié. <strong>Résultat attendu et observé :</strong> un message demande de sélectionner une ligne.</p>
-        <p><strong>Second cas :</strong> sélectionner un salarié puis consulter sa fiche. Les informations affichées, dont le service et la catégorie, correspondent à celles de la base de données.</p>
+        <p>J’ai d’abord cliqué sur « Consulter » sans sélectionner de salarié. J’attendais un message demandant de sélectionner une ligne : c’est bien le résultat obtenu.</p>
+        <p>J’ai ensuite sélectionné un salarié et ouvert sa fiche. J’ai vérifié que les informations affichées, notamment le service et la catégorie, correspondaient aux données de la base.</p>
         <a class="pdf-link" href="CR/Dupe_Timeo_Gilbert_Titouan_Etape6.pdf#page=2" target="_blank" rel="noopener noreferrer">Voir les résultats — étape 6, page 2 ↗</a>
-        <p>Ces captures documentent la validation fonctionnelle réalisée pendant le projet. Elles ne constituent pas un procès-verbal de recette signé par un client.</p>
+        <p>J’ai conservé les captures des deux résultats dans mon compte-rendu pour documenter ces tests fonctionnels.</p>
       </div>
       <div class="comp-block">
         <p class="comp-block-title">Livraison de l’application</p>
-        <p>La compilation produit un dossier <code>dist</code> contenant le <code>.jar</code> et le dossier <code>lib</code>. Le compte-rendu montre leur déplacement dans un dossier de livraison ainsi que la génération de la JavaDoc.</p>
-        <p>L’application nécessite un environnement Java compatible, ses bibliothèques et une base MariaDB accessible avec la connexion JDBC configurée.</p>
+        <p>Avec mon binôme, j’ai participé à la compilation du projet pour obtenir le dossier <code>dist</code>, contenant le <code>.jar</code> et le dossier <code>lib</code>. Nous avons déplacé ces fichiers dans un dossier de livraison et généré la JavaDoc.</p>
+        <p>J’ai ainsi identifié les éléments nécessaires à l’exécution : un environnement Java compatible, les bibliothèques de l’application et une base MariaDB accessible avec la connexion JDBC configurée.</p>
         <a class="pdf-link" href="CR/Dupe_Timeo_Gilbert_Titouan_Etape10.pdf" target="_blank" rel="noopener noreferrer">Voir le livrable — étape 10 ↗</a>
       </div>
     </div>
