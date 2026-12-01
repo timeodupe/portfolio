@@ -1,0 +1,25 @@
+import os
+import csv
+
+# prend le chemin relatif des fichiers nécessaires
+base_dir = os.path.dirname(os.path.abspath(__file__))
+
+fichier_entree = os.path.join(base_dir, "loginToulouseDelete.csv")
+fichier_sortie = os.path.join(base_dir,"supprimerUsersBddAcces.sql")
+
+# ouvre les fichiers en lecture et écriture
+with open(fichier_entree, "r", encoding="utf-8") as entree, \
+    open(fichier_sortie, "w", encoding="utf-8") as sortie:
+
+    lecteur = csv.DictReader(entree, delimiter=';')
+
+    # cherche la colonne login dans le fichier d'entrée des données
+    for ligne in lecteur:
+        login = ligne["login"]
+
+        # suppression de la base de données si existante
+        sortie.write(f"DROP DATABASE IF EXISTS st_{login};\n")
+
+        # suppression des utilisateurs si existants
+        sortie.write(f"DROP USER IF EXISTS '{login}'@'localhost';\n")
+

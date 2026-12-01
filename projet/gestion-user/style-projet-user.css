@@ -434,6 +434,7 @@ section {
 
 .comp-block-title::before {
   content: '';
+  flex-shrink: 0;
   display: inline-block;
   width: 8px; height: 8px;
   background: var(--accent3);
@@ -481,3 +482,7 @@ footer span {
   .btn-primary:hover, .btn-secondary:hover { transform: none; }
   .btn-primary:hover svg { transform: none; }
 }
+.examples-title { margin: 28px 0 16px; }
+.proof-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.pdf-link { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 6px; background: rgba(108,99,255,.1); color: var(--accent); border: 1px solid rgba(108,99,255,.2); font: .7rem/1.6 var(--mono); text-decoration: none; }
+.pdf-link:hover, .pdf-link:focus-visible { background: rgba(108,99,255,.2); border-color: var(--accent); color: var(--text); }

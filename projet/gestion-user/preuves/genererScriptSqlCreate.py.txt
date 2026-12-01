@@ -1,0 +1,43 @@
+import csv
+
+INPUT_FILE = 'loginToulouse.csv'
+OUTPUT_SQL = 'creerUsersBddAcces.sql'
+
+def main():
+    try:
+        with open(INPUT_FILE, 'r', encoding='utf-8') as f_in, \
+             open(OUTPUT_SQL, 'w', encoding='utf-8') as f_out:
+            
+            reader = csv.DictReader(f_in, delimiter=';')
+            
+            count = 0
+            for row in reader:
+                login = row['login']
+                password = row['password']
+                # Nom de la BDD : st_ + login
+                bdd_name = f"st_{login}"
+
+                # Création de la base de données
+                f_out.write(f"-- Utilisateur : {row['firstname']} {row['lastname']}\n")
+                f_out.write(f"CREATE DATABASE IF NOT EXISTS {bdd_name};\n")
+
+                # Création de l'utilisateur
+                f_out.write(f"CREATE USER IF NOT EXISTS '{login}'@'localhost' IDENTIFIED BY '{password}';\n")
+
+                # Attribution des droits spécifiques
+                droits = "CREATE, ALTER, DROP, INSERT, UPDATE, DELETE, SELECT"
+                f_out.write(f"GRANT {droits} ON {bdd_name}.* TO '{login}'@'localhost';\n")
+                
+                f_out.write("\n") # Saut de ligne entre chaque bloc
+                count += 1
+            
+            # Appliquer les droits à la fin
+            f_out.write("FLUSH PRIVILEGES;\n")
+            
+            print(f"Succès : Script SQL '{OUTPUT_SQL}' généré avec {count} comptes.")
+
+    except FileNotFoundError:
+        print(f"Erreur : Le fichier '{INPUT_FILE}' est introuvable.")
+
+if __name__ == "__main__":
+    main()

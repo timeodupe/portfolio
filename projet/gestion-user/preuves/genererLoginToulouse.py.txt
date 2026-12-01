@@ -1,0 +1,47 @@
+import csv
+import unicodedata
+
+# nettoye la chaine 
+def nettoyer_chaine(s):
+    if not s:
+        return ""
+    s = unicodedata.normalize("NFD", s)
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    s = s.replace(" ", "").replace("-", "").replace("'", "")
+    return s.lower()
+
+passwords = []
+with open("usersPassword2.csv", newline="", encoding="utf-8") as f_pwd:
+    reader = csv.DictReader(f_pwd)
+    for ligne in reader:
+        passwords.append(ligne["password"])
+
+with open("usersToulouse.csv", newline="", encoding="utf-8") as f_in, \
+     open("loginToulouse.csv", "w", newline="", encoding="utf-8") as f_out:
+
+    # Ignorer la ligne
+    f_in.readline()
+
+    reader = csv.DictReader(f_in, delimiter=";")
+    fieldnames = ["login", "password","lastname","firstname"]
+    writer = csv.DictWriter(f_out, fieldnames=fieldnames, delimiter=";")
+    writer.writeheader()
+
+    i = 0
+    for row in reader:
+        prenom = nettoyer_chaine(row["givenName"])
+        nom = nettoyer_chaine(row["sn"])
+
+        if prenom and nom:
+            login = prenom[0] + nom
+            # Récupere les mots de passe
+            pwd = passwords[i] if i < len(passwords) else ""
+            writer.writerow({
+                "login": login,
+                "password": pwd,
+                "lastname": row["sn"],
+                "firstname": row["givenName"]
+
+            })
+            i += 1
+

@@ -21,7 +21,7 @@
       </div>
       <div class="meta-item">
         <span class="meta-label">Date</span>
-        <span class="meta-value">Janvier 2026</span>
+        <span class="meta-value">5 → 8 janvier 2026</span>
       </div>
       <div class="meta-item">
         <span class="meta-label">Organisation</span>
@@ -57,15 +57,15 @@
     <div class="resume-grid">
       <div class="resume-card full">
         <h3>Le projet</h3>
-        <p>Ce projet, réalisé en binôme dans le cadre du BTS SIO, vise à automatiser la création et la gestion sécurisée de comptes utilisateurs et de leurs bases de données associées. Il consiste à extraire des données utilisateurs depuis un Active Directory, à normaliser ces données, à générer des mots de passe robustes via Python, et enfin à produire des scripts SQL pour la création (et la suppression) massive de bases de données avec des privilèges cloisonnés.</p>
+        <p>Avec mon binôme, j’ai participé à l’automatisation de la création et de la suppression de comptes MariaDB à partir de données extraites d’Active Directory. Nous avons traité les fichiers CSV en Python pour préparer les logins et les mots de passe, puis généré les scripts SQL de création des comptes, des bases personnelles et des droits associés.</p>
       </div>
       <div class="resume-card">
         <h3>Les enjeux</h3>
-        <p>L'objectif principal était de garantir que chaque utilisateur dispose d'un espace de base de données personnel, entièrement cloisonné et sécurisé, tout en automatisant les tâches répétitives d'administration système pour éviter les erreurs humaines.</p>
+        <p>Mon objectif était de répondre au besoin de création de comptes et de bases personnelles en limitant les saisies répétitives. J’ai participé à la mise en place de droits limités à la base de chaque utilisateur et aux vérifications des accès dans MariaDB.</p>
       </div>
       <div class="resume-card">
         <h3>L'environnement technique</h3>
-        <p>Le projet s'est déroulé dans un environnement virtualisé simulant un réseau d'entreprise complet (Domaine <code>stesio.jol</code>). L'infrastructure comprenait un serveur sous Rocky Linux 9.5 (MariaDB), un client Windows 10 Pro (VS Code / PowerShell), le tout sécurisé via une segmentation par VLAN et une authentification via Stormshield.</p>
+        <p>J’ai travaillé dans l’environnement virtualisé pédagogique du domaine <code>stesio.jol</code>, avec un serveur MariaDB sous Rocky Linux 9.5 et un poste Windows 10 Pro pour PowerShell et Python. J’ai utilisé le VLAN attribué et l’accès à Internet via Stormshield.</p>
       </div>
     </div>
   </div>
@@ -80,25 +80,25 @@
       <div class="feature-card">
         <div class="feature-icon">🌐</div>
         <h3>1. Préparation de l'infrastructure</h3>
-        <p>Configuration réseau des machines virtuelles (attribution d'IP statiques, plan de nommage) et jonction du poste Windows 10 au domaine Active Directory pour permettre l'administration centralisée du parc.</p>
+        <p>J’ai participé à la préparation des machines virtuelles : sélection du VLAN, nommage et configuration IP. Le poste Windows connecté au domaine permettait ensuite d’exécuter les scripts d’extraction Active Directory.</p>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">📥</div>
         <h3>2. Extraction et traitement</h3>
-        <p>Développement du script PowerShell <code>extractUsersPerpignan.ps1</code> pour récupérer les utilisateurs de l'AD vers un CSV. Utilisation de Python (<code>unicodedata</code>) pour normaliser les données et créer des logins standardisés (ex: <code>pnom</code>) sans accents ni caractères spéciaux.</p>
+        <p>J’ai utilisé le script PowerShell fourni <code>extractUsersPerpignan.ps1</code> pour exporter des utilisateurs de l’annuaire en CSV. Avec mon binôme, j’ai ensuite participé au traitement des données de Toulouse en Python : retrait des accents, espaces, tirets et apostrophes, passage en minuscules et construction du login avec l’initiale du prénom et le nom.</p>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">🔐</div>
         <h3>3. Sécurité et Mots de passe</h3>
-        <p>Développement d'un générateur Python (<code>testPassword.py</code>) créant des mots de passe ultra-sécurisés de 12 caractères minimum (majuscules, minuscules, chiffres, caractères spéciaux), couplé à une vérification anti-doublon.</p>
+        <p>Avec mon binôme, j’ai participé à la génération de mots de passe de 12 caractères avec <code>createPassword.py</code>, puis à leur contrôle avec <code>testPassword.py</code>. Le vérificateur contrôle la longueur, les doublons, les espaces et la présence d’au moins deux majuscules, deux minuscules, deux chiffres et deux caractères spéciaux.</p>
       </div>
 
       <div class="feature-card" style="grid-column: 1 / -1;">
         <div class="feature-icon">⚙️</div>
         <h3>4. Automatisation SQL</h3>
-        <p>Génération dynamique de scripts SQL via Python pour assurer que chaque utilisateur ne peut accéder qu'à sa propre base de données. L'automatisation prend en charge la création de la base, de l'utilisateur et l'attribution ciblée des droits :</p>
+        <p>J’ai participé à la génération du script SQL à partir du CSV des comptes. Pour chaque login, le programme crée une base personnelle, un compte MariaDB et des droits limités à cette base. Voici un exemple de la structure générée, avec des valeurs illustratives :</p>
         
         <div class="code-window">
           <div class="code-header">
@@ -106,8 +106,8 @@
             <span class="code-title">script_generation.sql</span>
           </div>
           <pre><code>CREATE DATABASE IF NOT EXISTS st_utilisateur;
-CREATE USER IF NOT EXISTS 'utilisateur'@'localhost' IDENTIFIED BY 'password';
-GRANT CREATE, ALTER, DROP, INSERT, UPDATE, DELETE, SELECT ON st_utilisateur.* TO 'cauvray'@'localhost';</code></pre>
+CREATE USER IF NOT EXISTS 'utilisateur'@'localhost' IDENTIFIED BY 'MOT_DE_PASSE_GENERE';
+GRANT CREATE, ALTER, DROP, INSERT, UPDATE, DELETE, SELECT ON st_utilisateur.* TO 'utilisateur'@'localhost';</code></pre>
         </div>
       </div>
 
@@ -157,27 +157,44 @@ GRANT CREATE, ALTER, DROP, INSERT, UPDATE, DELETE, SELECT ON st_utilisateur.* TO
     <p class="section-label">// référentiel E5</p>
     <h2 class="section-title">Compétences développées</h2>
     <div class="comp-grid">
-
       <div class="comp-block">
-        <p class="comp-block-title">D1.1 — Gérer le patrimoine informatique</p>
-        <p>Mise en place de l'environnement virtuel complet et intégration transparente des machines au domaine Active Directory.</p>
+        <p class="comp-block-title">Répondre aux incidents et aux demandes d’assistance et d’évolution</p>
+        <p><strong>Traiter des demandes concernant les services réseau et système, applicatifs :</strong> j’ai participé à la réponse au besoin de création de comptes MariaDB et de bases personnelles à partir d’un annuaire Active Directory. Nous avons automatisé la préparation des comptes, l’attribution des droits et la suppression d’une sélection de comptes.</p>
       </div>
-
       <div class="comp-block">
-        <p class="comp-block-title">D1.2 — Répondre aux incidents et demandes</p>
-        <p>Automatisation de la création de comptes utilisateurs pour gagner en efficacité et éviter toutes les erreurs liées aux saisies manuelles.</p>
+        <p class="comp-block-title">Travailler en mode projet</p>
+        <p><strong>Planifier les activités :</strong> avec mon binôme, j’ai suivi les étapes du projet, de la préparation de l’environnement jusqu’à la création et la suppression des comptes. L’export des utilisateurs et la génération des mots de passe alimentent le CSV utilisé pour produire le SQL. Notre compte-rendu retrace ce déroulement.</p>
       </div>
-
+    </div>
+    <h3 class="examples-title">Exemples et documents associés</h3>
+    <div class="comp-grid">
       <div class="comp-block">
-        <p class="comp-block-title">D1.3 — Développer la présence en ligne</p>
-        <p>Mise à disposition automatisée de services de base de données cloisonnés et sécurisés pour les utilisateurs finaux.</p>
+        <p class="comp-block-title">Préparer les comptes</p>
+        <p>J’ai participé au traitement du CSV des utilisateurs de Toulouse. Le script normalise les noms avec <code>unicodedata</code>, crée un login et lui associe un mot de passe. Par exemple, « Émile ZOLA » donne <code>ezola</code> selon la règle initiale du prénom + nom.</p>
+        <div class="proof-links"><a class="pdf-link" href="preuves/genererLoginToulouse.py.txt" target="_blank" rel="noopener noreferrer">Voir le script de préparation des logins ↗</a></div>
       </div>
-
       <div class="comp-block">
-        <p class="comp-block-title">D4.1 — Conception et développement</p>
-        <p>Scripting avancé en combinant Python et SQL pour la conception d'outils d'automatisation des tâches d'administration système et réseau.</p>
+        <p class="comp-block-title">Contrôler les mots de passe</p>
+        <p>J’ai distingué la génération des mots de passe de leur vérification. Le script de contrôle indique les motifs de rejet, par exemple « longueur &lt; 12 » ou « doublon ». Le générateur utilise un ensemble Python pour éviter les doublons dans le lot produit.</p>
+        <div class="proof-links">
+          <a class="pdf-link" href="preuves/createPassword.py.txt" target="_blank" rel="noopener noreferrer">Voir le générateur ↗</a>
+          <a class="pdf-link" href="preuves/testPassword.py.txt" target="_blank" rel="noopener noreferrer">Voir le vérificateur ↗</a>
+        </div>
       </div>
-
+      <div class="comp-block">
+        <p class="comp-block-title">Créer et supprimer les accès</p>
+        <p>Avec mon binôme, j’ai généré les instructions <code>CREATE DATABASE</code>, <code>CREATE USER</code> et <code>GRANT</code> pour chaque compte. Les droits portent sur <code>st_login.*</code>, la base propre à l’utilisateur.</p>
+        <p>Pour la suppression, nous avons placé cinq comptes dans un CSV dédié. Le programme produit les instructions <code>DROP DATABASE IF EXISTS</code> et <code>DROP USER IF EXISTS</code> pour les logins de ce fichier.</p>
+        <div class="proof-links">
+          <a class="pdf-link" href="preuves/genererScriptSqlCreate.py.txt" target="_blank" rel="noopener noreferrer">Voir la génération du SQL de création ↗</a>
+          <a class="pdf-link" href="preuves/genererScriptSqlDrop.py.txt" target="_blank" rel="noopener noreferrer">Voir la génération du SQL de suppression ↗</a>
+        </div>
+      </div>
+      <div class="comp-block">
+        <p class="comp-block-title">Enchaîner les étapes</p>
+        <p>J’ai travaillé avec mon binôme sur une chaîne de traitements : export Active Directory, préparation des logins et des mots de passe, regroupement dans <code>loginToulouse.csv</code>, puis génération du SQL. Le fichier produit à une étape sert d’entrée à la suivante.</p>
+        <p>Cette organisation m’a permis de comprendre les dépendances entre les tâches : la création des comptes MariaDB nécessite d’abord un CSV contenant les logins et leurs mots de passe.</p>
+      </div>
     </div>
   </div>
 </section>
