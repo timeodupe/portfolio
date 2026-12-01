@@ -34,6 +34,45 @@
     <div class="tech-group"><span class="tech-group-label">Données</span><div class="tech-chips"><span class="tech-chip">MariaDB <span class="tc-role">SGBD</span></span><span class="tech-chip">PDO <span class="tc-role">Accès aux données</span></span><span class="tech-chip">DAO <span class="tc-role">Requêtes métier</span></span></div></div>
     <div class="tech-group"><span class="tech-group-label">Méthode & outils</span><div class="tech-chips"><span class="tech-chip">Architecture MVC <span class="tc-role">Séparation des couches</span></span><span class="tech-chip">Git / GitLab <span class="tc-role">Branches et revues</span></span><span class="tech-chip">XAMPP <span class="tc-role">Environnement local</span></span></div></div>
   </div><div class="architecture"><span>index.php</span><b>→</b><span>Contrôleurs</span><b>→</b><span>DAO / Modèle</span><b>→</b><span>MariaDB</span><i>Les contrôleurs transmettent les données aux vues PHP pour l’affichage.</i></div></div></section>
+  <section>
+    <div class="container">
+      <p class="section-label">// référentiel E5</p>
+      <h2 class="section-title">Compétences développées</h2>
+      <div class="comp-grid">
+        <article class="comp-block">
+          <h3 class="comp-block-title">Répondre aux incidents et aux demandes d’assistance et d’évolution</h3>
+          <p><strong>Collecter, suivre et orienter des demandes :</strong> j’ai travaillé à partir des tickets suivis dans GitLab et des besoins discutés avec l’enseignant. J’ai pris en charge plusieurs évolutions, dont le filtre par cuisine, et documenté les modifications et les résultats dans les comptes-rendus d’itération.</p>
+        </article>
+        <article class="comp-block">
+          <h3 class="comp-block-title">Développer la présence en ligne de l’organisation</h3>
+          <p><strong>Participer à l’évolution d’un site Web exploitant les données de l’organisation :</strong> j’ai fait évoluer la recherche pour combiner les critères saisis et filtrer les restaurants selon les types de cuisine enregistrés dans MariaDB. J’ai également amélioré la validation du code postal et les messages en cas d’absence de résultat.</p>
+        </article>
+        <article class="comp-block">
+          <h3 class="comp-block-title">Mettre à disposition des utilisateurs un service informatique</h3>
+          <p><strong>Déployer un service :</strong> j’ai déployé r3st0 sur le serveur web de la Joliverie, dans l’espace de notre équipe. Le site est accessible depuis le réseau local de l’établissement.</p>
+        </article>
+      </div>
+      <h3 class="examples-title">Exemples et documents associés</h3>
+      <div class="comp-grid">
+        <article class="comp-block">
+          <h3 class="comp-block-title">Suivre une demande d’évolution</h3>
+          <p>J’ai pris en charge le ticket I3-04 « Filtrer par un type de cuisine », référencé comme issue n° 21. J’ai ajouté le chargement des choix depuis la base, la validation de l’identifiant reçu et le filtrage des restaurants. J’ai conservé le type sélectionné après la recherche et documenté les scénarios de vérification.</p>
+          <div class="proof-links"><a class="proof-link" href="https://gitlab.com/groupe-7-tim-o-titouan/r3st0/-/issues/21" target="_blank" rel="noopener noreferrer">Voir la demande GitLab ↗</a><a class="proof-link" href="https://gitlab.com/groupe-7-tim-o-titouan/r3st0/-/commit/e57227f" target="_blank" rel="noopener noreferrer">Voir mon commit de réalisation ↗</a><a class="proof-link" href="https://gitlab.com/groupe-7-tim-o-titouan/r3st0/-/blob/main/docs/iteration3.md" target="_blank" rel="noopener noreferrer">Voir le suivi de l’itération 3 ↗</a></div>
+        </article>
+        <article class="comp-block">
+          <h3 class="comp-block-title">Faire évoluer la recherche</h3>
+          <p>J’ai ajouté deux filtres de cuisine dans I3-05. Les types sélectionnés sont combinés avec un OU logique : un restaurant peut correspondre à l’un ou à l’autre. Le filtre cuisine se combine avec les autres critères de recherche.</p>
+          <p>Pour I3-04, le compte-rendu montre notamment que « orientale » avec la ville « Bayonne » retourne Agadir. Pour la validation du code postal, j’ai conservé la saisie sous forme de chaîne afin de garder le zéro initial de « 01000 » et rejeté les formats ne contenant pas exactement cinq chiffres.</p>
+          <div class="proof-links"><a class="proof-link" href="https://gitlab.com/groupe-7-tim-o-titouan/r3st0/-/commit/68b3a4c" target="_blank" rel="noopener noreferrer">Voir mon ajout des deux filtres ↗</a><a class="proof-link" href="https://gitlab.com/groupe-7-tim-o-titouan/r3st0/-/commit/5b1710d" target="_blank" rel="noopener noreferrer">Voir la documentation des tests ↗</a><a class="proof-link" href="https://gitlab.com/groupe-7-tim-o-titouan/r3st0/-/blob/main/docs/iteration2.md" target="_blank" rel="noopener noreferrer">Voir la validation du code postal — I2-05 ↗</a></div>
+        </article>
+        <article class="comp-block">
+          <h3 class="comp-block-title">Déployer sur le serveur de la Joliverie</h3>
+          <p>J’ai mis l’application à disposition sur le serveur <code>srv-web3.jolsio.net</code>, dans le répertoire <code>/2slamp1eq7/public/r3st0/</code>. Ce déploiement permet de consulter le site depuis un poste connecté au réseau local de la Joliverie.</p>
+          <div class="proof-links"><a class="proof-link" href="https://jolsio.fr:4456/2slamp1eq7/public/r3st0/" target="_blank" rel="noopener noreferrer">Ouvrir r3st0 — réseau local Joliverie ↗</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
   <footer><a href="../../index.html">← Retour au portfolio</a><p>Projet r3st0 · BTS SIO SLAM</p></footer>
 </body>
 </html>

@@ -396,6 +396,7 @@
 
     .comp-block-title::before {
       content: '';
+      flex-shrink: 0;
       display: inline-block;
       width: 8px; height: 8px;
       background: var(--accent3);
@@ -509,3 +510,8 @@
       .btn-primary:hover .btn-secondary:hover{ transform: none; }
       .btn-primary:hover svg { transform: none; }
     }
+
+.comp-block > p:not(.comp-block-title) { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.proof-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.proof-link { display: inline-flex; padding: 6px 12px; border: 1px solid rgba(108,99,255,.2); border-radius: 6px; background: rgba(108,99,255,.1); color: var(--accent); font: .7rem/1.6 var(--mono); text-decoration: none; }
+.proof-link:hover, .proof-link:focus-visible { border-color: var(--accent); color: var(--text); }
