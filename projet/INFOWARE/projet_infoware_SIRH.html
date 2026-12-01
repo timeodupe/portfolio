@@ -13,7 +13,7 @@
   <div class="container">
     <p class="hero-eyebrow">Projet Binôme BTS SIO SLAM — Avril 2026</p>
     <h1>Application de <span>Gestion RH</span><br>INFOWARE-SIRH</h1>
-    <p class="hero-sub">Java, NetBeans, JDBC et MariaDB. Reprise d'un prototype d'application bureau incomplet afin de développer de A à Z les fonctionnalités CRUD permettant de gérer les données des salariés.</p>
+    <p class="hero-sub">Java, NetBeans, JDBC et MariaDB. Reprise d'un prototype d'application bureau pour consulter, filtrer, ajouter et supprimer des salariés. La modification d'un salarié reste à implémenter.</p>
     <div class="hero-meta">
       <div class="meta-item">
         <span class="meta-label">Contexte Client</span>
@@ -57,7 +57,7 @@
     <div class="resume-grid">
       <div class="resume-card full">
         <h3>La problématique</h3>
-        <p>L'entreprise de distribution de matériel informatique INFOWARE a mandaté notre ESN pour le développement de son nouveau système d'information de ressources humaines (SIRH). Nous devions reprendre un prototype d'application bureau incomplet afin de développer de A à Z les fonctionnalités CRUD (Créer, Lire, Mettre à jour, Supprimer) permettant de gérer les données des salariés, le tout connecté à une base de données existante.</p>
+        <p>L'entreprise de distribution de matériel informatique INFOWARE a mandaté notre ESN pour le développement de son nouveau système d'information de ressources humaines (SIRH). Le cahier des charges prévoyait de compléter un prototype d'application bureau avec les fonctionnalités CRUD (Créer, Lire, Mettre à jour, Supprimer), connecté à une base de données existante. Nous avons réalisé la consultation, le filtrage, l'ajout et la suppression des salariés ; la mise à jour n'a pas été terminée.</p>
       </div>
       <div class="resume-card">
         <h3>Contexte et démarche</h3>
@@ -65,7 +65,7 @@
       </div>
       <div class="resume-card">
         <h3>Résolution</h3>
-        <p>Après la configuration de la base et du script SQL fourni via connecteur JDBC, nous avons codé les modèles de données (Pattern DAO pour les classes métier <code>Salarie</code>, <code>Categorie</code>, <code>Service</code>). Ensuite, nous avons maqueté les interfaces graphiques, puis lié le tout en gérant les événements (clics, sélections) pour aboutir à une application robuste et fonctionnelle, livrée sous forme d'exécutable autonome.</p>
+        <p>Après la configuration de la base et du script SQL fourni via connecteur JDBC, nous avons codé les modèles de données (Pattern DAO pour les classes métier <code>Salarie</code>, <code>Categorie</code>, <code>Service</code>). Ensuite, nous avons maqueté les interfaces graphiques, puis lié le tout en gérant les événements (clics, sélections) pour permettre la consultation, le filtrage, l'ajout et la suppression des salariés. L'application a été livrée sous forme d'archive Java exécutable avec ses dépendances et sa documentation de déploiement.</p>
       </div>
     </div>
   </div>
@@ -98,7 +98,7 @@
       <div class="feature-card">
         <div class="feature-icon">🖥️</div>
         <h3>Étape 3 : Maquettage des IHM</h3>
-        <p>Conception graphique sous NetBeans des différentes fenêtres : liste principale, formulaire d'ajout, de modification et de consultation. Choix des composants Java Swing (JTable, JComboBox, JLabel, JTextField) pour l'ergonomie.</p>
+        <p>Conception graphique sous NetBeans des différentes fenêtres : liste principale, formulaire d'ajout, de modification et de consultation. Choix des composants Java Swing (JTable, JComboBox, JLabel, JTextField) pour l'ergonomie. Le formulaire de modification a été maquetté, mais son traitement de mise à jour n'a pas été réalisé.</p>
         <div class="pdf-links-container">
           <a href="CR/Dupe_Timeo_Gilbert_Titouan_E_3.pdf" target="_blank" class="pdf-link">📄 Compte-rendu Étape 3</a>
         </div>
@@ -189,27 +189,42 @@
     <p class="section-label">// référentiel</p>
     <h2 class="section-title">Compétences développées</h2>
     <div class="comp-grid">
-
       <div class="comp-block">
         <p class="comp-block-title">Travailler en mode projet</p>
-        <p>Analyse des objectifs du cahier des charges client (INFOWARE), planification selon un diagramme de PERT, et utilisation d'outils collaboratifs en binôme.</p>
+        <p><strong>Analyser les objectifs et les modalités d’organisation d’un projet :</strong> étude du besoin de gestion des salariés d’INFOWARE, reprise du prototype fourni et organisation du travail en binôme.</p>
+        <p><strong>Planifier les activités :</strong> organisation du travail par étapes : classes métier, accès aux données, interfaces fonctionnelles puis livraison. Les comptes-rendus datés permettent de retracer la progression ; ils ne constituent pas, à eux seuls, un planning prévisionnel.</p>
       </div>
-
       <div class="comp-block">
-        <p class="comp-block-title">Concevoir et développer une solution</p>
-        <p>Programmation orientée objet en Java, exploitation de l'IDE NetBeans, et création de composants d'accès aux données (DAO) pour communiquer avec la base MariaDB via JDBC.</p>
+        <p class="comp-block-title">Mettre à disposition des utilisateurs un service informatique</p>
+        <p><strong>Réaliser les tests d’intégration et d’acceptation d’un service :</strong> vérification des échanges entre les classes métier, les DAO et MariaDB, puis tests fonctionnels des parcours de consultation, de filtrage, d’ajout et de suppression dans l’interface Swing.</p>
+        <p><strong>Déployer un service :</strong> préparation de la base MariaDB et de la connexion JDBC, génération de l’archive exécutable <code>.jar</code>, déplacement du dossier de livraison avec ses dépendances et production de la JavaDoc.</p>
       </div>
-
+    </div>
+    <h3 style="margin-top: 28px;">Exemples et documents associés</h3>
+    <div class="comp-grid">
       <div class="comp-block">
-        <p class="comp-block-title">Réaliser les tests de validation</p>
-        <p>Mise en œuvre systématique de tests unitaires (<code>test.metier</code>, <code>test.dao</code>) pour vérifier l'intégrité des objets, et réalisation de tests fonctionnels de l'IHM.</p>
+        <p class="comp-block-title">Analyse et organisation</p>
+        <p>Le prototype devait être complété pour gérer les salariés. Les maquettes prévoient notamment une fenêtre de consultation et une confirmation avant suppression. Elles illustrent la traduction des besoins en interfaces.</p>
+        <a class="pdf-link" href="CR/Dupe_Timeo_Gilbert_Titouan_E_3.pdf#page=2" target="_blank" rel="noopener noreferrer">Voir les maquettes — étape 3, page 2 ↗</a>
+        <p>La progression documentée passe des classes métier aux DAO, puis aux fonctionnalités et à la livraison. Pour expliquer la planification, il faut aussi préciser la répartition des tâches du binôme et les choix d’ordre de réalisation.</p>
+        <div class="pdf-links-container">
+          <a class="pdf-link" href="CR/Dupe_Timeo_Gilbert_Titouan_Etape2.pdf" target="_blank" rel="noopener noreferrer">Classes métier — étape 2 ↗</a>
+          <a class="pdf-link" href="CR/G8_Dupe_Gilbert_E_4.pdf" target="_blank" rel="noopener noreferrer">Accès aux données — étape 4 ↗</a>
+        </div>
       </div>
-
       <div class="comp-block">
-        <p class="comp-block-title">Rédiger des documentations techniques</p>
-        <p>Génération de la JavaDoc à partir du code source commenté et livraison d'un exécutable documenté.</p>
+        <p class="comp-block-title">Tests fonctionnels</p>
+        <p><strong>Cas testé :</strong> cliquer sur « Consulter » sans sélectionner de salarié. <strong>Résultat attendu et observé :</strong> un message demande de sélectionner une ligne.</p>
+        <p><strong>Second cas :</strong> sélectionner un salarié puis consulter sa fiche. Les informations affichées, dont le service et la catégorie, correspondent à celles de la base de données.</p>
+        <a class="pdf-link" href="CR/Dupe_Timeo_Gilbert_Titouan_Etape6.pdf#page=2" target="_blank" rel="noopener noreferrer">Voir les résultats — étape 6, page 2 ↗</a>
+        <p>Ces captures documentent la validation fonctionnelle réalisée pendant le projet. Elles ne constituent pas un procès-verbal de recette signé par un client.</p>
       </div>
-
+      <div class="comp-block">
+        <p class="comp-block-title">Livraison de l’application</p>
+        <p>La compilation produit un dossier <code>dist</code> contenant le <code>.jar</code> et le dossier <code>lib</code>. Le compte-rendu montre leur déplacement dans un dossier de livraison ainsi que la génération de la JavaDoc.</p>
+        <p>L’application nécessite un environnement Java compatible, ses bibliothèques et une base MariaDB accessible avec la connexion JDBC configurée.</p>
+        <a class="pdf-link" href="CR/Dupe_Timeo_Gilbert_Titouan_Etape10.pdf" target="_blank" rel="noopener noreferrer">Voir le livrable — étape 10 ↗</a>
+      </div>
     </div>
   </div>
 </section>
@@ -228,7 +243,7 @@
           <li>Interfaces graphiques en Java Swing ergonomiques et fonctionnelles</li>
           <li>Filtrage dynamique des salariés avec composants synchronisés (JTable/JComboBox)</li>
           <li>Fonctionnalités d'ajout et de suppression avec intégrité référentielle</li>
-          <li>Livraison d'un exécutable autonome <code>.jar</code> documenté</li>
+          <li>Livraison d'une archive exécutable <code>.jar</code> avec ses dépendances et sa documentation</li>
         </ul>
       </div>
 

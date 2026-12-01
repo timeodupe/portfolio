@@ -354,6 +354,46 @@ section {
 }
 .project-link:hover { color: var(--accent); }
 
+/* ══ VEILLE TECHNOLOGIQUE ══ */
+.veille-home-card {
+  display: grid;
+  grid-template-columns: minmax(240px, .8fr) 1.5fr;
+  gap: 32px;
+  align-items: center;
+  padding: 30px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.veille-home-architectures {
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 45%, rgba(108, 99, 255, .18), transparent 58%), var(--surface2);
+  font-family: var(--mono);
+}
+
+.veille-home-architectures span {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: rgba(13, 17, 23, .6);
+  font-size: .86rem;
+}
+
+.veille-home-architectures b { color: var(--accent); font-size: 1.1rem; }
+.veille-home-architectures small { flex-basis: 100%; color: var(--muted); text-align: center; font-size: .68rem; }
+.veille-home-kicker { margin: 0 0 8px; color: var(--accent); font: 600 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.veille-home-content h3 { margin: 0 0 10px; font: 600 1.2rem var(--mono); }
+.veille-home-content > p:not(.veille-home-kicker) { margin: 0 0 18px; color: var(--muted); font-size: .93rem; }
+
 /* ══ CONTACT ══ */
 .contact-wrapper {
   background: var(--surface);
@@ -439,6 +479,7 @@ footer span { color: var(--accent); }
   .nav-links { display: none; /* Simplification mobile: on cache les liens ou on met un menu burger */ }
   .hero h1 { font-size: 2.5rem; }
   .projects-grid { grid-template-columns: 1fr; }
+  .veille-home-card { grid-template-columns: 1fr; }
   .email-box { flex-direction: column; gap: 16px; padding: 20px; }
   .email-actions { width: 100%; justify-content: center; }
 }

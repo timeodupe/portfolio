@@ -1,0 +1,143 @@
+TY  - ELEC
+TI  - PHP 8.5 — annonce de version
+AU  - PHP Development Team
+UR  - https://www.php.net/releases/8.5/en.php
+Y2  - 2026/12/01
+DA  - 2025/11/20
+KW  - PHP
+KW  - runtime
+KW  - compatibilité
+AB  - PHP 8.5 apporte notamment une extension URI et un opérateur pipe. Ces évolutions concernent le langage et ne constituent pas une optimisation propre à ARM64.
+N1  - Fiche préparée avec assistance le 1 décembre 2026. Reconstitution documentaire : ne constitue pas un historique de lecture depuis 2025. Synthèse à relire et à reformuler personnellement.
+
+Résumé : PHP 8.5 apporte notamment une extension URI et un opérateur pipe. Ces évolutions concernent le langage et ne constituent pas une optimisation propre à ARM64.
+
+Analyse et limites : Avant une migration, vérifier le runtime, les dépendances et la disponibilité des extensions natives pour la plateforme cible. La sortie du langage ne prouve pas la compatibilité de toute une application.
+
+Question pour préparer l’oral : Pourquoi faut-il vérifier pdo_mysql même si le code PHP reste identique ?
+
+Suivi personnel : ajouter ici la date de lecture effective, ce que je retiens et les vérifications réalisées.
+ER  - 
+
+TY  - ELEC
+TI  - PHP 8.6 — annonce de version
+AU  - PHP Development Team
+UR  - https://www.php.net/releases/8.6/en.php
+Y2  - 2026/12/01
+DA  - 2026/11/19
+KW  - PHP
+KW  - migration
+KW  - compatibilité
+AB  - PHP 8.6 apporte des fonctions supplémentaires et des changements de compatibilité décrits dans le guide de migration.
+N1  - Fiche préparée avec assistance le 1 décembre 2026. Reconstitution documentaire : ne constitue pas un historique de lecture depuis 2025. Synthèse à relire et à reformuler personnellement.
+
+Résumé : PHP 8.6 apporte des fonctions supplémentaires et des changements de compatibilité décrits dans le guide de migration.
+
+Analyse et limites : Les nouveautés PHP et les architectures processeur sont deux axes différents. Vérifier dépendances et extensions, puis exécuter des tests avant de changer de version.
+
+Question pour préparer l’oral : Comment distinguer une erreur liée à la version PHP d’une erreur liée à l’architecture ?
+
+Suivi personnel : ajouter ici la date de lecture effective, ce que je retiens et les vérifications réalisées.
+ER  - 
+
+TY  - ELEC
+TI  - AMD EPYC Turin, Intel Xeon 6 et Graviton4 — benchmarks AWS M8
+AU  - Michael Larabel
+UR  - https://www.phoronix.com/review/aws-m8a-m8g-m8i-benchmarks/10
+Y2  - 2026/12/01
+DA  - 2025/10/24
+KW  - benchmark
+KW  - ARM64
+KW  - x86-64
+AB  - Phoronix compare plusieurs familles de processeurs sur des instances AWS, notamment avec PHPBench. Les résultats varient selon les charges.
+N1  - Fiche préparée avec assistance le 1 décembre 2026. Reconstitution documentaire : ne constitue pas un historique de lecture depuis 2025. Synthèse à relire et à reformuler personnellement.
+
+Résumé : Phoronix compare plusieurs familles de processeurs sur des instances AWS, notamment avec PHPBench. Les résultats varient selon les charges.
+
+Analyse et limites : Le média est distinct du fournisseur, mais les machines comparées restent des instances AWS. Une comparaison ne mesure pas uniquement le jeu d’instructions : ressources, processeur et configuration influencent les résultats. Ne pas extrapoler à r3st0.
+
+Question pour préparer l’oral : Pourquoi un résultat PHPBench ne prédit-il pas le temps de réponse d’une page qui interroge MariaDB ?
+
+Suivi personnel : ajouter ici la date de lecture effective, ce que je retiens et les vérifications réalisées.
+ER  - 
+
+TY  - ELEC
+TI  - AWS EC2 M9g et M9gd — disponibilité générale Graviton5
+AU  - Amazon Web Services
+UR  - https://aws.amazon.com/about-aws/whats-new/2026/06/ec2-m9g-m9gd-instances-graviton5-processors-available/
+Y2  - 2026/12/01
+DA  - 2026/06/10
+KW  - cloud
+KW  - ARM64
+KW  - annonce fournisseur
+AB  - AWS annonce des instances généralistes M9g et M9gd reposant sur Graviton5. Les M9gd proposent du stockage local NVMe.
+N1  - Fiche préparée avec assistance le 1 décembre 2026. Reconstitution documentaire : ne constitue pas un historique de lecture depuis 2025. Synthèse à relire et à reformuler personnellement.
+
+Résumé : AWS annonce des instances généralistes M9g et M9gd reposant sur Graviton5. Les M9gd proposent du stockage local NVMe.
+
+Analyse et limites : Cette annonce illustre l’évolution de l’offre ARM64 côté serveur. Les gains sont des affirmations du fournisseur ; il faut les recouper et mesurer une charge représentative avant de conclure.
+
+Question pour préparer l’oral : Quels critères comparer en plus des performances : coût, mémoire, stockage et disponibilité régionale ?
+
+Suivi personnel : ajouter ici la date de lecture effective, ce que je retiens et les vérifications réalisées.
+ER  - 
+
+TY  - ELEC
+TI  - Docker — builds multi-plateformes
+AU  - Docker
+UR  - https://docs.docker.com/build/building/multi-platform/
+Y2  - 2026/12/01
+KW  - Docker
+KW  - ARM64
+KW  - déploiement
+AB  - Docker décrit la création d’images pour plusieurs plateformes avec Buildx, notamment linux/amd64 et linux/arm64, par émulation, nœuds natifs ou compilation croisée.
+N1  - Fiche préparée avec assistance le 1 décembre 2026. Reconstitution documentaire : ne constitue pas un historique de lecture depuis 2025. Synthèse à relire et à reformuler personnellement.
+
+Résumé : Docker décrit la création d’images pour plusieurs plateformes avec Buildx, notamment linux/amd64 et linux/arm64, par émulation, nœuds natifs ou compilation croisée.
+
+Analyse et limites : Une image doit proposer une variante adaptée à la cible. Une exécution émulée permet d’explorer la compatibilité mais ne fournit pas une comparaison fiable des performances natives des processeurs.
+
+Question pour préparer l’oral : Quelle différence entre une image multi-plateforme et un conteneur x86 exécuté sous émulation sur Mac ARM ?
+
+Suivi personnel : ajouter ici la date de lecture effective, ce que je retiens et les vérifications réalisées.
+ER  - 
+
+TY  - ELEC
+TI  - MariaDB — politique de support des plateformes
+AU  - MariaDB
+UR  - https://mariadb.com/docs/release-notes/community-server/about/platform-deprecation-policy
+Y2  - 2026/12/01
+KW  - MariaDB
+KW  - support
+KW  - compatibilité
+AB  - La documentation décrit la politique de retrait des plateformes et les systèmes pour lesquels des paquets sont fournis.
+N1  - Fiche préparée avec assistance le 1 décembre 2026. Reconstitution documentaire : ne constitue pas un historique de lecture depuis 2025. Synthèse à relire et à reformuler personnellement.
+
+Résumé : La documentation décrit la politique de retrait des plateformes et les systèmes pour lesquels des paquets sont fournis.
+
+Analyse et limites : La compatibilité de la base dépend aussi de la version et de la distribution. Vérifier le couple version MariaDB, système et architecture ainsi que l’image retenue ; cette politique ne garantit pas la disponibilité de tous les paquets ARM64.
+
+Question pour préparer l’oral : Pourquoi le chargement de pdo_mysql ne prouve-t-il pas qu’une connexion à MariaDB fonctionne ?
+
+Suivi personnel : ajouter ici la date de lecture effective, ce que je retiens et les vérifications réalisées.
+ER  - 
+
+TY  - ELEC
+TI  - Scaleway — fiche technique des instances
+AU  - Scaleway
+UR  - https://www.scaleway.com/en/docs/instances/reference-content/instances-datasheet/
+Y2  - 2026/12/01
+KW  - cloud européen
+KW  - offres serveur
+KW  - architecture
+AB  - Le catalogue technique permet de comparer les caractéristiques des familles d’instances du fournisseur européen.
+N1  - Fiche préparée avec assistance le 1 décembre 2026. Reconstitution documentaire : ne constitue pas un historique de lecture depuis 2025. Synthèse à relire et à reformuler personnellement.
+
+Résumé : Le catalogue technique permet de comparer les caractéristiques des familles d’instances du fournisseur européen.
+
+Analyse et limites : Consulter le catalogue actuel pour identifier précisément l’architecture de chaque offre. Ne pas déduire qu’une instance est ARM64 du seul nom du fournisseur et ne pas présenter cette documentation évolutive comme une annonce datée.
+
+Question pour préparer l’oral : Comment vérifier concrètement l’architecture et les ressources d’une offre avant un déploiement ?
+
+Suivi personnel : ajouter ici la date de lecture effective, ce que je retiens et les vérifications réalisées.
+ER  - 
