@@ -1,0 +1,128 @@
+<?php
+session_start();
+require_once '../connexion_db.php';
+
+// Vérification de la connexion de l'utilisateur
+if (!isset($_SESSION["user"])) {
+  $current_page = $_SERVER['REQUEST_URI'];
+  header("Location: ../connexion/connexion.php?redirect=" . urlencode($current_page));
+  exit();
+}
+
+
+$id_user = $_SESSION["user"]["id_user"];
+$user = $_SESSION["user"];
+
+
+try {
+  $query = "SELECT c.idCandidature, c.titrePoste, c.dateDemandePoste, c.etatDemandePoste, 
+                     e.nomEntreprise, e.villeEntreprise 
+              FROM candidature c 
+              JOIN entreprise e ON c.idEntreprise = e.idEntreprise 
+              WHERE c.idEtudiant = ? 
+              ORDER BY c.dateDemandePoste DESC";
+
+  $stmt = $pdo->prepare($query);
+  $stmt->execute([$id_user]);
+  $candidatures = $stmt->fetchAll();
+} catch (PDOException $e) {
+  die("Erreur de récupération : " . $e->getMessage());
+}
+
+// Fonction pour attribuer une classe CSS au badge selon le statut
+function getBadgeClass($etat)
+{
+  return match ($etat) {
+    'en attente' => 'badge-attente',
+    'Entretien décroché' => 'badge-entretien',
+    'acceptée' => 'badge-acceptee',
+    'refusée' => 'badge-refusee',
+    default => 'badge-default',
+  };
+}
+?>
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StageUp! - Mes Candidatures</title>
+  <link rel="stylesheet" href="../global.css" />
+  <link rel="stylesheet" href="candidature.css" />
+  <link rel="icon" type="image/png" href="../images/logo.png" />
+</head>
+
+<body>
+  <header>
+    <div class="logo-nom">
+      <img src="../images/logo.png" alt="Logo" class="logo" style="width: 2em" />
+      <h1>StageUP!</h1>
+    </div>
+
+    <nav class="menu-principal">
+      <a href="../index.php">Accueil</a>
+      <a href="../tableau_etudiant/tableau_etudiant.php">Tableau de bord</a>
+      <a href="../candidature/candidature.php">Mes candidatures</a>
+      <a href="../contact/contact.php">Contact</a>
+    </nav>
+
+    <?php if (isset($_SESSION["user"])): ?>
+      <div class="dropdown">
+        <a href="#" class="btn-compte"><?= htmlspecialchars($user["prenom"]) ?></a>
+        <ul class="dropdown-menu">
+          <li><a href="../parametre/parametre.php">Paramètres</a></li>
+          <li><a href="../deconnexion/logout.php">Déconnexion</a></li>
+        </ul>
+      </div>
+    <?php else: ?>
+      <a href="../connexion/connexion.php" class="btn-compte">Votre compte</a>
+    <?php endif; ?>
+  </header>
+
+  <main class="main-content">
+    <div class="suivi-container">
+      <div class="entete-suivi">
+        <h2>Suivi de mes candidatures (<?= count($candidatures) ?>)</h2>
+        <a href="nouvelle_candidature/nouvelle_candidature.php" class="btn-ajouter">
+          + Nouvelle candidature
+        </a>
+      </div>
+
+      <div class="grille-candidatures">
+        <?php if (empty($candidatures)): ?>
+          <div class="vide-message">
+            <p>Vous n'avez pas encore enregistré de candidature.</p>
+            <a href="nouvelle_candidature/nouvelle_candidature.php">Ajouter mon premier stage</a>
+          </div>
+        <?php else: ?>
+          <?php foreach ($candidatures as $c): ?>
+            <div class="carte-candidature">
+              <div class="carte-en-tete">
+                <h3><?= htmlspecialchars($c['nomEntreprise']) ?></h3>
+                <span class="badge <?= getBadgeClass($c['etatDemandePoste']) ?>">
+                  <?= htmlspecialchars($c['etatDemandePoste']) ?>
+                </span>
+              </div>
+
+              <p class="poste"><?= htmlspecialchars($c['titrePoste']) ?></p>
+              <p class="ville">📍 <?= htmlspecialchars($c['villeEntreprise']) ?></p>
+              <p class="date">Envoyée le : <?= date('d/m/Y', strtotime($c['dateDemandePoste'])) ?></p>
+
+              <div class="carte-actions">
+                <a href="details.php?id=<?= $c['idCandidature'] ?>" class="btn-details">Voir détails</a>
+              </div>
+            </div>
+          <?php endforeach; ?>
+        <?php endif; ?>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a href="../contact/contact.php">Nous contacter</a>
+    <p>&copy; 2026 StageUp! - Tous droits réservés.</p>
+  </footer>
+</body>
+
+</html>

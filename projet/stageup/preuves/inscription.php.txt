@@ -1,0 +1,161 @@
+<?php
+require_once "../connexion_db.php";
+
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+  $prenom = htmlspecialchars($_POST["prenom"]);
+  $nom = htmlspecialchars($_POST["nom"]);
+  $option = htmlspecialchars($_POST["option"]);
+  $email = htmlspecialchars($_POST["email"]);
+  $password = $_POST["password"];
+  $confirm_password = $_POST["confirm_password"];
+
+  // Vérification des mots de passe
+  if ($password !== $confirm_password) {
+    die("Les mots de passe ne correspondent pas.");
+  }
+
+  // Hash du mot de passe
+  $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+
+  try {
+    // Vérifier si l'email existe déjà
+    $check = $pdo->prepare("SELECT id_user FROM users WHERE email = ?");
+    $check->execute([$email]);
+
+    if ($check->fetch()) {
+      die("Cet email est déjà utilisé.");
+    }
+
+    // Insertion utilisateur
+    $stmt = $pdo->prepare("INSERT INTO users (nom, prenom, email, password, option) VALUES (?, ?, ?, ?, ?)");
+    $stmt->execute([$nom, $prenom, $email, $hashed_password, $option]);
+
+    header("Location: ../connexion/connexion.php");
+    exit();
+  } catch (PDOException $e) {
+    die("Erreur : " . $e->getMessage());
+  }
+}
+?>
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StageUp! - Inscription</title>
+  <link rel="stylesheet" href="../global.css" />
+  <link rel="stylesheet" href="../connexion/connexion.css" />
+  <link rel="stylesheet" href="inscription.css" />
+  <link rel="icon" type="image/png" href="../images/logo.png" />
+</head>
+
+<body>
+  <header>
+    <div class="logo-nom">
+      <img src="../images/logo.png" alt="Logo" class="logo" style="width: 2em" />
+      <h1>StageUP!</h1>
+    </div>
+
+    <nav class="menu-principal">
+      <a href="../index.php">Accueil</a>
+      <a href="../tableau_etudiant/tableau_etudiant.php">Tableau de bord</a>
+      <a href="../candidature/candidature.php">Mes candidatures</a>
+      <a href="../contact/contact.php">Contact</a>
+    </nav>
+
+    <a href="../connexion/connexion.php" class="btn-compte">Votre compte</a>
+
+  </header>
+
+  <main class="main-content auth-page">
+    <div class="auth-carte">
+      <div class="auth-en-tete">
+        <h2>Créer un compte ✨</h2>
+        <p>Rejoignez StageUp! et propulsez votre carrière.</p>
+      </div>
+
+      <form action="" method="POST" class="auth-form">
+        <div class="ligne-double">
+          <div class="groupe-input">
+            <label for="prenom">Prénom</label>
+            <input
+              type="text"
+              id="prenom"
+              name="prenom"
+              placeholder="Jean"
+              required />
+          </div>
+          <div class="groupe-input">
+            <label for="nom">Nom</label>
+            <input
+              type="text"
+              id="nom"
+              name="nom"
+              placeholder="Dupont"
+              required />
+          </div>
+        </div>
+        <div class="groupe-input">
+
+          <div style="display: flex; gap: 20px; align-items: center;">
+            <div>
+              <input type="radio" id="slam" name="option" value="SLAM" required>
+              <label for="slam">SLAM</label>
+            </div>
+            <div>
+              <input type="radio" id="sisr" name="option" value="SISR">
+              <label for="sisr">SISR</label>
+            </div>
+          </div>
+
+          <div class="groupe-input">
+            <label for="email">Adresse email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="jean.dupont@ecole.fr"
+              required />
+          </div>
+
+          <div class="groupe-input">
+            <label for="password">Mot de passe</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Minimum 8 caractères"
+              required />
+          </div>
+
+          <div class="groupe-input">
+            <label for="confirm_password">Confirmer le mot de passe</label>
+            <input
+              type="password"
+              id="confirm_password"
+              name="confirm_password"
+              placeholder="••••••••"
+              required />
+          </div>
+
+          <button type="submit" class="btn-connexion">Créer mon compte</button>
+      </form>
+
+      <div class="auth-footer">
+        <p>
+          Déjà inscrit ?
+          <a href="../connexion/connexion.php">Se connecter</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a href="../contact/contact.php">Nous contacter</a>
+    <p>&copy; 2026 StageUp! - Tous droits réservés.</p>
+  </footer>
+</body>
+
+</html>

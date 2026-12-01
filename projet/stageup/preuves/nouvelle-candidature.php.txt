@@ -1,0 +1,219 @@
+<?php
+session_start();
+require_once "../../connexion_db.php";
+$user = $_SESSION["user"];
+
+// Vérification de la connexion de l'utilisateur
+if (!isset($_SESSION["user"])) {
+    header("Location: ../../connexion/connexion.php");
+    exit();
+}
+
+
+
+$id_user = $_SESSION["user"]["id_user"];
+$message = "";
+$message_type = "";
+
+// Récupération des entreprises pour le formulaire (ID, nom, ville)
+try {
+    $stmt = $pdo->query("SELECT idEntreprise, nomEntreprise, villeEntreprise FROM entreprise ORDER BY nomEntreprise ASC");
+    $entreprisesBrutes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $entreprisesPourJS = [];
+    foreach ($entreprisesBrutes as $ent) {
+        $entreprisesPourJS[$ent['nomEntreprise']][] = [
+            'id' => $ent['idEntreprise'],
+            'ville' => $ent['villeEntreprise']
+        ];
+    }
+} catch (PDOException $e) {
+    die("Erreur : " . $e->getMessage());
+}
+
+// Traitement du formulaire
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $idEntreprise = $_POST["idEntreprise"];
+    $titrePoste = htmlspecialchars(trim($_POST["poste"]));
+    $dateDemande = date('Y-m-d');
+    $tagsSaisis = htmlspecialchars(trim($_POST["tags"]));
+
+
+    try {
+        $pdo->beginTransaction();
+
+        // --- VERIFICATION ANTI-DOUBLON ---
+        $stmtCheck = $pdo->prepare("SELECT idCandidature FROM candidature WHERE idEtudiant = ? AND idEntreprise = ? AND titrePoste = ?");
+        $stmtCheck->execute([$id_user, $idEntreprise, $titrePoste]);
+
+        if ($stmtCheck->fetch()) {
+            // Un doublon a été trouvé
+            $message = "Vous avez déjà enregistré une candidature pour ce poste chez cette entreprise ! 🚫";
+            $message_type = "error";
+            $pdo->rollBack();
+        } else {
+            // Pas de doublon, on fait l'insertion
+            $sqlCand = "INSERT INTO candidature (titrePoste, dateDemandePoste, etatDemandePoste, idEtudiant, idEntreprise) 
+                        VALUES (?, ?, 'en attente', ?, ?)";
+            $stmtCand = $pdo->prepare($sqlCand);
+            $stmtCand->execute([$titrePoste, $dateDemande, $id_user, $idEntreprise]);
+            $idCandidature = $pdo->lastInsertId();
+
+            // Gestion des Tags (si remplis)
+            if (!empty($tagsSaisis)) {
+                $listeTags = explode(",", $tagsSaisis);
+                foreach ($listeTags as $nomTag) {
+                    $nomTag = trim($nomTag);
+                    if ($nomTag === "") continue;
+
+                    $stmtTag = $pdo->prepare("SELECT idTag FROM tag WHERE nomTag = ?");
+                    $stmtTag->execute([$nomTag]);
+                    $tagExistant = $stmtTag->fetch();
+
+                    if ($tagExistant) {
+                        $idTag = $tagExistant['idTag'];
+                    } else {
+                        $insTag = $pdo->prepare("INSERT INTO tag (nomTag) VALUES (?)");
+                        $insTag->execute([$nomTag]);
+                        $idTag = $pdo->lastInsertId();
+                    }
+
+                    $insPosseder = $pdo->prepare("INSERT IGNORE INTO posseder (idTag, idCandidature) VALUES (?, ?)");
+                    $insPosseder->execute([$idTag, $idCandidature]);
+                }
+            }
+
+            $pdo->commit();
+            $message = "Candidature enregistrée avec succès ! ✨";
+            $message_type = "success";
+        }
+    } catch (Exception $e) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        $message = "Erreur technique : " . $e->getMessage();
+        $message_type = "error";
+    }
+}
+?>
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StageUp! - Nouvelle Candidature</title>
+    <link rel="stylesheet" href="nouvelle_candidature.css" />
+    <link rel="stylesheet" href="../../global.css" />
+    <link rel="icon" type="image/png" href="../../images/logo.png" />
+</head>
+
+<body>
+    <header>
+        <div class="logo-nom">
+            <img src="../../images/logo.png" alt="Logo" class="logo" style="width: 2em" />
+            <h1>StageUP!</h1>
+        </div>
+
+        <nav class="menu-principal">
+            <a href="../../index.php">Accueil</a>
+            <a href="../../tableau_etudiant/tableau_etudiant.php">Tableau de bord</a>
+            <a href="../../candidature/candidature.php">Mes candidatures</a>
+            <a href="../../contact/contact.php">Contact</a>
+        </nav>
+
+        <?php if (isset($_SESSION["user"])): ?>
+            <!-- pour le déroulant du compte (css dans global.css) -->
+            <div class="dropdown">
+                <a href="#" class="btn-compte"><?= htmlspecialchars($user["prenom"]) ?></a>
+                <ul class="dropdown-menu">
+                    <li><a href="../../parametre/parametre.php">Paramètres</a></li>
+                    <li><a href="../../deconnexion/logout.php">Déconnexion</a></li>
+                </ul>
+            </div>
+        <?php else: ?>
+            <a href="../connexion/connexion.php" class="btn-compte">Votre compte</a>
+        <?php endif; ?>
+    </header>
+
+    <main>
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Enregistrer un nouveau stage</h2>
+                <p>Évitez les doublons en sélectionnant une structure existante.</p>
+            </div>
+
+            <?php if ($message): ?>
+                <div class="alert <?= $message_type === 'success' ? 'alert-success' : 'alert-error' ?>"
+                    style="padding: 15px; margin-bottom: 25px; border-radius: 10px; text-align: center; 
+                     <?= $message_type === 'success' ? 'background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0;' : 'background: #fef2f2; color: #991b1b; border: 1px solid #fecaca;' ?>">
+                    <?= $message ?>
+                </div>
+            <?php endif; ?>
+
+            <form action="" method="POST" class="candidature-form">
+                <div class="form-section">
+                    <h3>🏢 L'Entreprise</h3>
+
+                    <div class="groupe-input">
+                        <label for="nom_entreprise_select">Nom de l'entreprise</label>
+                        <select id="nom_entreprise_select" name="nom_entreprise_select" class="select-moderne" required>
+                            <option value="">-- Sélectionner une entreprise --</option>
+                            <?php foreach (array_keys($entreprisesPourJS) as $nom): ?>
+                                <option value="<?= htmlspecialchars($nom) ?>"><?= htmlspecialchars($nom) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+
+                    <div class="groupe-input">
+                        <label for="idEntreprise">Ville de la succursale</label>
+                        <select id="idEntreprise" name="idEntreprise" class="select-moderne" required disabled>
+                            <option value="">-- Choisir le nom d'abord --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>💼 Le Poste</h3>
+                    <div class="groupe-input">
+                        <label for="poste">Intitulé de la mission</label>
+                        <input type="text" id="poste" name="poste" placeholder="Ex: Support Réseau, Développeur..." required />
+                    </div>
+
+                    <div class="ligne-tag">
+
+                        <div class="groupe-input">
+                            <label for="tags">Tags (Compétences clés)</label>
+                            <input type="text" id="tags" name="tags" placeholder="PHP, SQL, Cisco..." />
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-soumettre">Enregistrer ma demande</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const data = <?= json_encode($entreprisesPourJS) ?>;
+        const selectNom = document.getElementById('nom_entreprise_select');
+        const selectVille = document.getElementById('idEntreprise');
+
+        selectNom.addEventListener('change', function() {
+            const nomChoisi = this.value;
+            selectVille.innerHTML = '<option value="">-- Choisir la ville --</option>';
+
+            if (nomChoisi && data[nomChoisi]) {
+                selectVille.disabled = false;
+                data[nomChoisi].forEach(ent => {
+                    const opt = document.createElement('option');
+                    opt.value = ent.id; // ID réel de la table entreprise
+                    opt.textContent = ent.ville;
+                    selectVille.appendChild(opt);
+                });
+            } else {
+                selectVille.disabled = true;
+            }
+        });
+    </script>
+</body>
+
+</html>
